@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>资产管理后台</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="p-4 bg-light">
+  <div class="container">
+    <h1>资产列表</h1>
+    <a href="{{ url_for('admin_assets_add') }}" class="btn btn-primary mb-3">新增资产</a>
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>编号</th>
+          <th>名称</th>
+          <th>描述</th>
+          <th>位置</th>
+          <th>图片</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for asset in assets %}
+        <tr>
+          <td>{{ asset[0] }}</td>
+          <td>{{ asset[1] }}</td>
+          <td>{{ asset[2] }}</td>
+          <td>{{ asset[3] }}</td>
+          <td>
+            {% if asset[4] %}
+              <img src="{{ asset[4] }}" alt="图片" style="max-height: 60px;" />
+            {% else %}
+              无
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('admin_assets_edit', asset_id=asset[0]) }}" class="btn btn-sm btn-warning">编辑</a>
+            <form method="POST" action="{{ url_for('admin_assets_delete', asset_id=asset[0]) }}" style="display:inline;" onsubmit="return confirm('确认删除该资产？');">
+              <button type="submit" class="btn btn-sm btn-danger">删除</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">暂无资产</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
